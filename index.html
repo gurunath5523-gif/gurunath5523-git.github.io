@@ -3,41 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>Gurunathan S | Portfolio</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
-        header { text-align: center; padding-bottom: 20px; border-bottom: 2px solid #eee; }
-        h1 { margin-bottom: 5px; }
-        .project { background: #f9f9f9; padding: 15px; margin: 15px 0; border-radius: 8px; }
-        a { color: #0366d6; text-decoration: none; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 0 auto; padding: 40px 20px; background: #f4f6f9; color: #222; }
+        header { text-align: center; background: #1e293b; color: white; padding: 40px 20px; border-radius: 12px; margin-bottom: 30px; }
+        header h1 { margin: 0; font-size: 2.4rem; }
+        header p { margin: 10px 0 0; color: #cbd5e1; font-size: 1.1rem; }
+        h2 { border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; color: #1e293b; margin-top: 35px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 15px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .card h3 { margin-top: 0; color: #0f172a; }
+        .card p { font-size: 0.95rem; color: #475569; }
+        .btn { display: inline-block; margin-top: 10px; padding: 8px 14px; background: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9rem; }
+        .btn:hover { background: #1d4ed8; }
+        footer { text-align: center; margin-top: 50px; color: #64748b; font-size: 0.9rem; }
     </style>
 </head>
 <body>
+
     <header>
-        <h1>Your Name</h1>
-        <p>Aspiring Software Developer | AI & Data Science Student</p>
+        <h1>Gurunathan S</h1>
+        <p>Aspiring Software Developer | AI & Data Science</p>
     </header>
 
     <section>
         <h2>About Me</h2>
-        <p>Welcome to my portfolio! I enjoy building web applications, solving coding problems, and learning new technologies.</p>
-    </section>
-
-    <section>
-        <h2>Projects</h2>
-        <div class="project">
-            <h3>Project 1: FraudShield AI</h3>
-            <p>A web application built with Python Flask and machine learning to detect fraudulent activity.</p>
-        </div>
-        <div class="project">
-            <h3>Project 2: Student Course Registration</h3>
-            <p>A C-based system for managing student course enrollments.</p>
+        <div class="card">
+            <p>Hello! I am <strong>Gurunathan S</strong>. I am passionate about building software projects, exploring artificial intelligence, and continuously earning industry certifications. Whenever I create a new project on GitHub, it automatically appears below.</p>
         </div>
     </section>
 
     <section>
-        <h2>Contact</h2>
-        <p>GitHub: <a href="https://github.com">https://github.com</a></p>
+        <h2>Projects (Auto-Updated from GitHub)</h2>
+        <div id="projects-grid" class="grid">
+            <p>Loading projects from GitHub...</p>
+        </div>
     </section>
+
+    <section>
+        <h2>Certificates</h2>
+        <div class="grid">
+            <!-- TO ADD A NEW CERTIFICATE: Copy one <div class="card">...</div> block and paste it below -->
+            <div class="card">
+                <h3>Certificate Title 1</h3>
+                <p>Issued by: Organization Name (e.g., Google, Coursera, NPTEL)</p>
+                <a href="#" class="btn" target="_blank">View Certificate</a>
+            </div>
+            <div class="card">
+                <h3>Certificate Title 2</h3>
+                <p>Issued by: Organization Name</p>
+                <a href="#" class="btn" target="_blank">View Certificate</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Connect with me on <a href="https://github.com" target="_blank">GitHub</a></p>
+    </footer>
+
+    <script>
+        // Automatically fetches all your public GitHub repositories
+        fetch('https://github.com')
+            .then(response => response.json())
+            .then(repos => {
+                const container = document.getElementById('projects-grid');
+                container.innerHTML = '';
+                repos.forEach(repo => {
+                    // Skip the portfolio repository itself
+                    if (!repo.name.includes('github.io')) {
+                        container.innerHTML += `
+                            <div class="card">
+                                <h3>${repo.name}</h3>
+                                <p>${repo.description || 'Project repository hosted on GitHub.'}</p>
+                                <a href="${repo.html_url}" class="btn" target="_blank">View Code</a>
+                            </div>
+                        `;
+                    }
+                });
+                if (container.innerHTML === '') {
+                    container.innerHTML = '<div class="card"><p>New projects created on GitHub will automatically appear here!</p></div>';
+                }
+            });
+    </script>
+
 </body>
 </html>
